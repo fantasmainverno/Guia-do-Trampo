@@ -1883,23 +1883,24 @@ const TELAS = {
       </div>
     </section>`,
 
-  duvidas: () => `
+    duvidas: () => `
     <section class="scr" id="conteudo-principal">
       ${botaoVoltar}
       <div class="mn">
         ${tituloTela('Perguntas frequentes')}
-        <p class="ms">Toque na pergunta para ver a resposta:</p>
+        <p class="ms">Confira as respostas para as principais dúvidas sobre o aplicativo:</p>
         ${PERGUNTAS_FAQ
           .map(([pergunta, resposta]) => `
-            <button type="button" class="cd blk" data-faq aria-expanded="false">
-              <b>${pergunta}</b>
-              <span class="ms" style="display:none;margin-top:0.5rem"><br>${resposta}</span>
-            </button>`)
+            <article class="cd blk">
+              <b style="display:block;margin-bottom:0.35rem">${pergunta}</b>
+              <p class="ms">${resposta}</p>
+            </article>`)
           .join('')}
         <div class="sp"></div>
         <button type="button" class="sb" data-go="contestar">Falar com a equipe de ajuda</button>
       </div>
     </section>`
+
 };
 
 function renderizar() {
