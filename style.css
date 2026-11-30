@@ -1154,32 +1154,31 @@ textarea.in {
 
 .cd {
   width: 100%;
-  height: auto;
   border-radius: 1rem;
   background: var(--surface-alt);
   border: 2px solid var(--border);
   padding: 0.875rem 1rem;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.875rem;
   min-height: 4.25rem;
   text-align: left;
   color: var(--text-main);
   font-size: 1rem;
-  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .cd > span,
 .cd b,
-.cd p,
-.cd .ms,
-.trail-card span,
-.discover-card span {
+.cd .ms {
   min-width: 0;
-  max-width: 100%;
   overflow-wrap: break-word;
   word-break: break-word;
   white-space: normal;
+}
+
+.cd.blk {
+  display: block;
 }
 
 }
