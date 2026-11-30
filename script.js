@@ -1383,13 +1383,24 @@ const TELAS = {
         </button>`;
     }).join('');
 
-    return `
+        return `
       <section class="scr" id="conteudo-principal">
         ${cabecalhoGamificacao(3)}
+        <div class="mn">
+          <div class="cd blk">
+            <h1 style="margin:0 0 0.25rem;font-size:1.25rem">Trilha de Aprendizado</h1>
+            <p class="ms" style="margin:0">Complete os módulos para ganhar XP e dominar o seu negócio.</p>
+          </div>
+          <div class="grid-cards">
+            ${cardsModulos}
+          </div>
+        </div>
+        ${barraNavegacao('trilha')}
+      </section>`;
+  },
 
-     }, 
-     
-    quiz: () => {
+  quiz: () => {
+
     const modulo = MODULOS_TRILHA[estado.licao.indiceModulo];
     const totalPerguntas = modulo.perguntas.length;
     const perguntaAtual = modulo.perguntas[estado.licao.indicePergunta];
