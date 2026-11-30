@@ -1219,7 +1219,7 @@ const TELAS = {
     const { classeTema, alerta, dicas } = avaliarClimaEDicas(clima);
 
     return `
-      <section class="scr scr-clima" id="conteudo-principal">
+      <section class="scr scr-clima" id="conteudo-principal" style="height:100dvh;overflow:hidden">
         <div class="mn-clima-static">
           <div>
             ${tituloTela('Tempo e cuidados')}
