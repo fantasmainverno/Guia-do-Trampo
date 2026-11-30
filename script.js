@@ -1386,7 +1386,9 @@ const TELAS = {
     return `
       <section class="scr" id="conteudo-principal">
         ${cabecalhoGamificacao(3)}
-        
+
+     }, 
+     
     quiz: () => {
     const modulo = MODULOS_TRILHA[estado.licao.indiceModulo];
     const totalPerguntas = modulo.perguntas.length;
