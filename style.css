@@ -142,17 +142,19 @@ button:disabled {
   padding-bottom: 1.5rem;
 }
 
-/* 2. Tela Clima estática (sem rolagem ou swipe) */
 .scr-clima .mn-clima-static {
   flex: 1;
   min-height: 0;
-  overflow: hidden;
-  touch-action: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.55rem;
-  padding-bottom: 0.65rem;
+  gap: 0.75rem;
+  padding-bottom: calc(var(--nav-h) + 1.5rem);
+}
+
 }
 
 .logo {
@@ -1695,4 +1697,54 @@ fieldset.grp {
   #toast {
     bottom: 2rem;
   }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box !important;
+}
+
+.scr,
+.mn,
+.cd,
+.sb,
+.bt,
+.card,
+.weather-hero,
+.tip-card-static,
+.trail-card,
+.discover-card,
+.penalty-box,
+.support-card,
+.faq-item {
+  max-width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.cd *,
+.sb *,
+.bt *,
+.card *,
+.weather-hero *,
+.tip-card-static *,
+.trail-card *,
+.discover-card *,
+.penalty-box *,
+b,
+p,
+span,
+div,
+h1,
+h2,
+h3,
+label,
+button {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
 }
