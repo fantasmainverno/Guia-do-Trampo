@@ -20,7 +20,7 @@
 *,
 *::before,
 *::after {
-  box-sizing: inherit;
+  box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -34,6 +34,7 @@ html {
   font-size: 16px;
   scroll-padding-top: env(safe-area-inset-top, 0px);
   overflow-x: hidden;
+  min-height: 100dvh;
 }
 
 body {
@@ -43,11 +44,12 @@ body {
   color: var(--text-main);
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
   font-family: Inter, system-ui, -apple-system, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
   overflow-x: hidden;
+  overflow-y: auto;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -71,9 +73,8 @@ body {
 
 #app {
   width: 100%;
-  height: 100dvh;
+  min-height: 100dvh;
   margin: 0 auto;
-  overflow: hidden;
   position: relative;
   background: var(--surface);
   display: flex;
@@ -111,7 +112,8 @@ button:disabled {
 
 .scr {
   width: 100%;
-  height: 100%;
+  flex: 1 0 auto;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   gap: 0.875rem;
@@ -119,7 +121,7 @@ button:disabled {
   background: var(--surface);
   color: var(--text-main);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   animation: tela-entrada 0.16s ease-out;
 }
 
@@ -127,34 +129,17 @@ button:disabled {
   background: linear-gradient(165deg, #21156B, #120A42 65%, #1E1166);
   color: #FFFFFF;
   padding-bottom: var(--pad);
-  overflow-y: auto;
 }
 
-.mn {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  display: flex;
-  flex-direction: column;
-  gap: 0.875rem;
-  padding-bottom: 1.5rem;
-}
-
+/* Rolagem única em todas as telas */
+.mn,
 .scr-clima .mn-clima-static {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
+  flex: 1 0 auto;
+  overflow: visible;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   padding-bottom: calc(var(--nav-h) + 1.5rem);
-}
-
 }
 
 .logo {
@@ -436,21 +421,19 @@ button:disabled {
 
 .discover-title {
   font-family: Outfit, system-ui, sans-serif;
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  line-height: 1.25;
-  max-height: calc(1.25em * 2);
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
+  white-space: normal;
+  overflow: visible;
 }
 
 .discover-summary {
   color: var(--text-muted);
   font-size: 0.9375rem;
-  line-height: 1.35;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.4;
+  white-space: normal;
+  overflow: visible;
   width: 100%;
 }
 
@@ -583,22 +566,20 @@ button:disabled {
   color: #5C0E0E;
 }
 
-/* Orientações estáticas na Tela Clima */
 .weather-guidance-list {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
 }
 
-.tip-card-static,
-.trail-card,
-.discover-card,
-.penalty-box {
-  height: auto;
-  overflow: visible;
-  box-sizing: border-box;
-}
-
+.tip-card-static {
+  border-radius: 0.875rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--surface-alt);
+  border: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
 .tip-card-static.extreme {
@@ -633,7 +614,6 @@ button:disabled {
   color: #16133B;
 }
 
-/* 3. Caixa "Simular outra condição" agrupada e alinhada */
 .sim-box {
   width: 100%;
   border-radius: 1rem;
@@ -657,12 +637,6 @@ button:disabled {
   grid-template-columns: repeat(2, 1fr);
   gap: 0.45rem;
   width: 100%;
-}
-
-.sim-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
 }
 
 .sim-chip {
@@ -719,17 +693,10 @@ button:disabled {
   color: var(--danger);
 }
 
-.trail-path {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-  padding: 0.5rem 0;
-}
-
 .trail-connector {
   width: 6px;
-  height: 2rem;
+  height: 1.25rem;
+  margin: 0 auto;
   background: var(--border);
   border-radius: 3px;
 }
@@ -844,25 +811,23 @@ button:disabled {
 }
 
 .quiz-footer {
-  margin: 0 calc(var(--pad) * -1);
-  padding: 1rem var(--pad) calc(1rem + env(safe-area-inset-bottom, 0px));
-  border-top: 2px solid var(--border);
+  padding: 0.75rem 0;
   background: var(--surface);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.5rem;
   flex-shrink: 0;
 }
 
 .quiz-footer.ok {
   background: #E4F5EA;
-  border-top-color: var(--success);
+  border: 2px solid var(--success);
   color: #0D2E1A;
 }
 
 .quiz-footer.bad {
   background: #FDECEA;
-  border-top-color: var(--danger);
+  border: 2px solid var(--danger);
   color: #4A0E0B;
 }
 
@@ -1165,7 +1130,6 @@ textarea.in {
   text-align: left;
   color: var(--text-main);
   font-size: 1rem;
-  overflow: hidden;
 }
 
 .cd > span,
@@ -1180,48 +1144,11 @@ textarea.in {
 .cd.blk {
   display: block;
 }
-
-}
-
-.discover-title {
-  font-family: Outfit, system-ui, sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.3;
-  white-space: normal;
-  overflow: visible;
-}
-
-.discover-summary {
-  color: var(--text-muted);
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  white-space: normal;
-  overflow: visible;
-  width: 100%;
-}
-
-}
-
-.cd > span,
-.cd b,
-.cd .ms {
-  min-width: 0;
-  overflow-wrap: break-word;
-  word-break: break-word;
-  white-space: normal;
-}
-
-.cd.blk {
-  display: block;
-}
-
 
 .cd svg {
   flex-shrink: 0;
 }
 
-/* 1. Contenção de texto e tipografia responsiva na caixa "Trilha de aprendizado" */
 .trail-home-card {
   border-color: var(--primary);
   background: var(--surface-alt);
@@ -1234,9 +1161,6 @@ textarea.in {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  overflow-wrap: break-word;
-  word-break: break-word;
-  white-space: normal;
 }
 
 .trail-home-title {
@@ -1248,10 +1172,6 @@ textarea.in {
 .trail-home-sub {
   font-size: clamp(0.84rem, 3.3vw, 0.9375rem);
   line-height: 1.35;
-  display: block;
-}
-
-.cd.blk {
   display: block;
 }
 
@@ -1274,7 +1194,7 @@ textarea.in {
 }
 
 .op {
-  min-height: 3.5rem;
+  min-height: 3.25rem;
   width: 100%;
   border-radius: 0.875rem;
   border: 2px solid var(--text-main);
@@ -1344,14 +1264,18 @@ textarea.in {
 }
 
 .tb {
-  display: flex;
-  margin: 0 calc(var(--pad) * -1);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 100%;
   padding-bottom: env(safe-area-inset-bottom, 0px);
   border-top: 2px solid var(--border);
   min-height: var(--nav-h);
-  flex: 0 0 auto;
   background: #FFFFFF;
-  z-index: 10;
+  z-index: 30;
+  display: flex;
 }
 
 .t {
@@ -1514,20 +1438,25 @@ textarea.in {
 }
 
 .ov {
-  flex: 1;
-  margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 0;
+  position: fixed;
+  inset: 0;
   background: rgba(18, 10, 66, 0.7);
   border: 0;
+  z-index: 40;
 }
 
 .sh {
-  margin: 0 calc(var(--pad) * -1);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   background: #FFFFFF;
   border-radius: 1.5rem 1.5rem 0 0;
   padding: 1rem var(--pad) calc(1.5rem + env(safe-area-inset-bottom, 0px));
-  margin-top: -0.75rem;
   max-height: 85dvh;
   overflow-y: auto;
+  z-index: 45;
 }
 
 .dmo {
@@ -1600,7 +1529,7 @@ fieldset.grp {
 .grid-cards {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.875rem;
+  gap: 0.75rem;
 }
 
 .modal-box {
@@ -1612,7 +1541,9 @@ fieldset.grp {
   gap: 0.875rem;
   width: 100%;
   max-width: 26rem;
-  margin: 0 auto;
+  margin: auto;
+  position: relative;
+  z-index: 45;
 }
 
 #toast {
@@ -1646,30 +1577,44 @@ fieldset.grp {
 
   #app {
     max-width: 34rem;
-    height: min(54rem, 92dvh);
     border-radius: 1.75rem;
     box-shadow: 0 20px 50px rgba(18, 10, 66, 0.2);
   }
 
+  .tb,
   .sh {
-    max-width: 30rem;
-    margin: auto;
-    border-radius: 1.5rem;
-    position: relative;
-    z-index: 2;
+    max-width: 34rem;
   }
 
-  .ov {
-    position: absolute;
-    inset: 0;
-    margin: 0;
+  .sh {
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 1.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   #app {
     max-width: 58rem;
-    height: min(48rem, 90dvh);
+  }
+
+  .tb {
+    position: sticky;
+    top: 0;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin: 0;
+    flex-direction: column;
+    width: 14rem;
+    flex: 0 0 14rem;
+    height: 100dvh;
+    border-top: 0;
+    border-right: 2px solid var(--border);
+    padding: 1.5rem 0.75rem;
+    gap: 0.5rem;
+    justify-content: flex-start;
   }
 
   .scr:has(.tb) {
@@ -1680,16 +1625,6 @@ fieldset.grp {
 
   .scr:has(.tb) .tb {
     order: -1;
-    flex-direction: column;
-    width: 14rem;
-    flex: 0 0 14rem;
-    height: 100%;
-    margin: 0;
-    border-top: 0;
-    border-right: 2px solid var(--border);
-    padding: 1.5rem 0.75rem;
-    gap: 0.5rem;
-    justify-content: flex-start;
   }
 
   .scr:has(.tb) .t {
@@ -1736,57 +1671,11 @@ fieldset.grp {
   }
 
   .hd {
-    margin: -2rem -2.5rem 0;
+    margin: -1.5rem -2.5rem 0;
     padding: 2.5rem 2.5rem 1.5rem;
   }
 
   #toast {
     bottom: 2rem;
   }
-}
-*,
-*::before,
-*::after {
-  box-sizing: border-box !important;
-}
-
-html,
-body {
-  min-height: 100dvh !important;
-  height: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  background: var(--bg, #f8fafc) !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-}
-
-#app,
-.scr {
-  min-height: 100dvh !important;
-  display: flex !important;
-  flex-direction: column !important;
-  margin: 0 auto !important;
-  overflow: visible !important;
-}
-
-.mn,
-.scr-clima .mn-clima-static {
-  flex: 1 0 auto !important;
-  gap: 0.45rem !important;
-  padding-bottom: calc(var(--nav-h, 4.5rem) + 1rem) !important;
-}
-
-.sp {
-  display: none !important;
-}
-
-.tb {
-  position: fixed !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  margin: 0 auto !important;
-  max-width: 34rem !important;
-  z-index: 30 !important;
 }
