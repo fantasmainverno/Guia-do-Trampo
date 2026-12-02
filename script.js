@@ -1341,6 +1341,7 @@ const TELAS = {
 
   trilha: () => {
     const concluidos = estado.gamificacao.modulosConcluidos;
+    const todosConcluidos = concluidos.length === MODULOS_TRILHA.length;
 
     const cartoesModulos = MODULOS_TRILHA.map((mod, idx) => {
       const concluido = concluidos.includes(mod.id);
@@ -1369,7 +1370,7 @@ const TELAS = {
           aria-label="Módulo ${mod.numero}: ${mod.titulo}. Status: ${rotuloStatus}."
         >
           <span class="trail-node" aria-hidden="true">${iconeNo}</span>
-          <span style="flex:1">
+          <span>
             <span class="trail-badge">${rotuloStatus} · +${mod.xpBonus} XP</span>
             <b style="display:block;font-size:1.08rem">Módulo ${mod.numero}: ${mod.titulo}</b>
             <span class="ms" style="font-size:0.9375rem">${mod.subtitulo}</span>
@@ -1389,9 +1390,16 @@ const TELAS = {
             <h1 style="margin:0 0 0.25rem;font-size:1.25rem">Trilha de Aprendizado</h1>
             <p class="ms" style="margin:0">Complete os módulos para ganhar XP e dominar o seu negócio.</p>
           </div>
-          <div class="grid-cards">
+          <div class="trail-list">
             ${cartoesModulos}
           </div>
+          ${
+            todosConcluidos
+              ? `<button type="button" class="sb" data-act="reiniciarTrilha" style="max-width:42rem;margin:0.5rem auto 0">
+                   Refazer módulos da trilha
+                 </button>`
+              : ''
+          }
         </div>
         ${barraNavegacao('trilha')}
       </section>`;
@@ -1406,42 +1414,25 @@ const TELAS = {
     const acertou = estado.licao.opcaoSelecionada === perguntaAtual.correta;
 
     return `
-      <section class="scr" id="conteudo-principal" style="padding:0.65rem 0.85rem 0.75rem;gap:0.4rem">
-        <div class="quiz-top" style="margin:0">
-          <button type="button" class="bb" data-act="sairLicao" aria-label="Sair da lição e voltar para a trilha">${icone('x', 22)}</button>
+      <section class="scr scr-quiz" id="conteudo-principal">
+        <div class="quiz-top">
+          <button type="button" class="bb" data-act="sairLicao" aria-label="Sair da lição e voltar para a trilha">${icone('x', 24)}</button>
           <div class="pg" style="flex:1" role="progressbar" aria-valuenow="${passo}" aria-valuemin="1" aria-valuemax="${totalPerguntas}" aria-label="Pergunta ${passo} de ${totalPerguntas}">
             <div style="width:${percentual}%"></div>
           </div>
           <div class="quiz-hearts" aria-label="${estado.licao.vidas} de 3 vidas restantes">
-            ${[1, 2, 3].map((v) => icone('heart', 20, '', v <= estado.licao.vidas ? 'currentColor' : 'none')).join('')}
+            ${[1, 2, 3].map((v) => icone('heart', 22, '', v <= estado.licao.vidas ? 'currentColor' : 'none')).join('')}
           </div>
         </div>
 
-        <p class="ms" style="margin:0;font-size:0.8rem"><b>Módulo ${modulo.numero}:</b> ${modulo.titulo} · Pergunta ${passo}/${totalPerguntas}</p>
+        <div class="mn-quiz">
+          <p class="ms" style="font-size:0.9rem"><b>Módulo ${modulo.numero}:</b> ${modulo.titulo} · Pergunta ${passo} de ${totalPerguntas}</p>
 
-        <div class="cd blk" style="font-size:0.95rem;font-weight:700;padding:0.55rem 0.75rem;min-height:auto">
-          <span tabindex="-1" id="qt">${perguntaAtual.enunciado}</span>
-        </div>
+          <div class="cd blk" style="font-size:1.05rem;font-weight:700">
+            <span tabindex="-1" id="qt">${perguntaAtual.enunciado}</span>
+          </div>
 
-        ${
-          estado.licao.respondida
-            ? `<div class="quiz-footer ${acertou ? 'ok' : 'bad'}" role="status" aria-live="polite" style="padding:0.55rem 0.75rem;border-radius:0.85rem;margin:0">
-                 <b style="font-size:0.95rem;display:flex;align-items:center;gap:0.35rem">
-                   ${icone(acertou ? 'check' : 'alert', 18)}
-                   <span>${acertou ? 'Excelente! Resposta certa (+20 XP)' : 'Ops! Resposta incorreta (-1 vida)'}</span>
-                 </b>
-                 ${
-                   !acertou
-                     ? `<span style="display:block;margin-top:0.15rem;font-size:0.85rem"><b>Resposta certa:</b> ${perguntaAtual.opcoes[perguntaAtual.correta]}</span>`
-                     : ''
-                 }
-                 <span style="display:block;margin-top:0.2rem;font-size:0.83rem"><b>Dica:</b> ${perguntaAtual.dica}</span>
-               </div>`
-            : ''
-        }
-
-        <div class="mn" style="padding:0;gap:0.35rem;flex:1">
-          <div class="grid-cards" role="radiogroup" aria-label="Escolha uma alternativa" style="gap:0.35rem">
+          <div class="quiz-options" role="radiogroup" aria-label="Escolha uma alternativa">
             ${perguntaAtual.opcoes
               .map((opcao, idx) => {
                 const selecionada = estado.licao.opcaoSelecionada === idx;
@@ -1462,16 +1453,32 @@ const TELAS = {
                     aria-checked="${selecionada}"
                     data-select-opt="${idx}"
                     ${estado.licao.respondida ? 'disabled' : ''}
-                    style="padding:0.55rem 0.75rem;min-height:auto;font-size:0.9rem"
                   >
                     ${opcao}
                   </button>`;
               })
               .join('')}
           </div>
+
+          ${
+            estado.licao.respondida
+              ? `<div class="quiz-footer ${acertou ? 'ok' : 'bad'}" role="status" aria-live="polite">
+                   <b style="display:flex;align-items:center;gap:0.4rem">
+                     ${icone(acertou ? 'check' : 'alert', 20)}
+                     <span>${acertou ? 'Excelente! Resposta certa (+20 XP)' : 'Ops! Resposta incorreta (-1 vida)'}</span>
+                   </b>
+                   ${
+                     !acertou
+                       ? `<span><b>Resposta certa:</b> ${perguntaAtual.opcoes[perguntaAtual.correta]}</span>`
+                       : ''
+                   }
+                   <span><b>Dica:</b> ${perguntaAtual.dica}</span>
+                 </div>`
+              : ''
+          }
         </div>
 
-        <div class="quiz-footer" style="padding:0.25rem 0 0;margin-top:auto">
+        <div class="quiz-actions">
           ${
             !estado.licao.respondida
               ? `<button type="button" class="pb" data-act="verificarResposta" ${estado.licao.opcaoSelecionada === null ? 'disabled' : ''}>
