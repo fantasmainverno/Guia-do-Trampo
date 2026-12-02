@@ -79,6 +79,7 @@ body {
   background: var(--surface);
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 button,
@@ -112,6 +113,7 @@ button:disabled {
 
 .scr {
   width: 100%;
+  min-width: 0;
   flex: 1 0 auto;
   min-height: 100dvh;
   display: flex;
@@ -131,10 +133,12 @@ button:disabled {
   padding-bottom: var(--pad);
 }
 
-/* Rolagem única em todas as telas */
+/* Rolagem única em todas as telas + contenção de largura flex */
 .mn,
 .scr-clima .mn-clima-static {
-  flex: 1 0 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
   overflow: visible;
   display: flex;
   flex-direction: column;
@@ -344,23 +348,25 @@ button:disabled {
   flex-direction: column;
   gap: 0.65rem;
   margin-top: 0.25rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .discover-filters {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.45rem;
-  overflow-x: auto;
-  padding-bottom: 0.15rem;
-  scrollbar-width: none;
-}
-
-.discover-filters::-webkit-scrollbar {
-  display: none;
+  width: 100%;
+  min-width: 0;
 }
 
 .discover-carousel {
   display: flex;
   gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding-bottom: 0.35rem;
@@ -1530,6 +1536,7 @@ fieldset.grp {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.75rem;
+  min-width: 0;
 }
 
 .modal-box {
@@ -1632,50 +1639,4 @@ fieldset.grp {
     flex-direction: row;
     justify-content: flex-start;
     gap: 0.75rem;
-    padding: 0.75rem 1rem;
-    border-radius: 0.75rem;
-    font-size: 1rem;
-    width: 100%;
-    min-height: 3.25rem;
-  }
-
-  .scr:has(.tb) .t[aria-current="page"],
-  .scr:has(.tb) .t.on {
-    background: var(--surface-alt);
-    box-shadow: inset 4px 0 0 var(--primary);
-  }
-
-  .scr:has(.tb) .mn,
-  .scr:has(.tb) .mn-clima-static {
-    padding: 1.5rem 2.5rem;
-  }
-
-  .scr.dk {
-    padding: 2.5rem calc(50% - 15rem);
-  }
-
-  .scr:not(.dk):not(:has(.tb)) {
-    padding: 2rem calc(50% - 17rem);
-  }
-
-  .grid-cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .sim-chips-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .discover-card {
-    flex: 0 0 18.5rem;
-  }
-
-  .hd {
-    margin: -1.5rem -2.5rem 0;
-    padding: 2.5rem 2.5rem 1.5rem;
-  }
-
-  #toast {
-    bottom: 2rem;
-  }
-}
+    padding: 0
