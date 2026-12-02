@@ -118,13 +118,23 @@ button:disabled {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: 0.875rem;
-  padding: var(--pad) var(--pad) 0;
+  padding: var(--pad) var(--pad) calc(var(--pad) + 1rem);
   background: var(--surface);
   color: var(--text-main);
   position: relative;
   overflow: visible;
   animation: tela-entrada 0.16s ease-out;
+}
+
+.scr > * {
+  width: 100%;
+  min-width: 0;
+}
+
+.scr:has(.tb) {
+  padding-bottom: 0;
 }
 
 .scr.dk {
@@ -143,8 +153,15 @@ button:disabled {
   overflow: visible;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: 0.875rem;
   padding-bottom: calc(var(--nav-h) + 1.5rem);
+}
+
+.mn > *,
+.scr-clima .mn-clima-static > * {
+  width: 100%;
+  min-width: 0;
 }
 
 .logo {
@@ -293,6 +310,7 @@ button:disabled {
   align-items: center;
   gap: 0.4rem;
   align-self: flex-start;
+  width: auto;
   padding: 0.25rem 0.7rem;
   border-radius: 999px;
   background: #135930;
@@ -606,6 +624,7 @@ button:disabled {
   align-items: center;
   gap: 0.35rem;
   align-self: flex-start;
+  width: auto;
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.15rem 0.55rem;
@@ -680,6 +699,7 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  width: 100%;
   padding: 0.625rem 0.875rem;
   border-radius: 0.875rem;
   background: var(--surface-alt);
@@ -708,7 +728,7 @@ button:disabled {
 }
 
 .trail-connector {
-  width: 6px;
+  width: 6px !important;
   height: 1.25rem;
   margin: 0 auto;
   background: var(--border);
@@ -722,15 +742,28 @@ button:disabled {
 .trail-card {
   width: 100%;
   border-radius: 1.125rem;
-  padding: 1rem;
+  padding: 1rem 1.125rem;
   border: 2px solid var(--border);
   background: var(--surface);
   display: flex;
   align-items: center;
-  gap: 0.875rem;
+  gap: 1rem;
   text-align: left;
   color: var(--text-main);
   transition: transform 0.15s ease;
+}
+
+.trail-card > div:nth-child(2) {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.trail-card > svg:last-child {
+  flex-shrink: 0;
 }
 
 .trail-card.current {
@@ -753,6 +786,7 @@ button:disabled {
 
 .trail-node {
   flex: 0 0 3.5rem;
+  width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
   display: flex;
@@ -781,11 +815,13 @@ button:disabled {
 
 .trail-badge {
   display: inline-block;
+  width: auto;
   font-size: 0.8125rem;
   font-weight: 700;
-  padding: 0.15rem 0.6rem;
+  padding: 0.2rem 0.65rem;
   border-radius: 999px;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
+  white-space: nowrap;
 }
 
 .trail-card.current .trail-badge {
@@ -825,7 +861,8 @@ button:disabled {
 }
 
 .quiz-footer {
-  padding: 0.75rem 0;
+  padding: 0.875rem;
+  border-radius: 0.875rem;
   background: var(--surface);
   display: flex;
   flex-direction: column;
@@ -848,7 +885,7 @@ button:disabled {
 /* Perfil & Avatar */
 .avatar-wrap {
   position: relative;
-  width: 6.25rem;
+  width: 6.25rem !important;
   height: 6.25rem;
   align-self: center;
   flex-shrink: 0;
@@ -907,6 +944,7 @@ button:disabled {
 
 .user-handle {
   display: inline-block;
+  width: auto;
   padding: 0.2rem 0.75rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.16);
@@ -973,7 +1011,7 @@ button:disabled {
 }
 
 .sos-timer {
-  width: 5.5rem;
+  width: 5.5rem !important;
   height: 5.5rem;
   border-radius: 50%;
   background: var(--danger-bg);
@@ -1032,6 +1070,7 @@ button:disabled {
 .lk {
   min-height: 3rem;
   min-width: 3rem;
+  width: auto;
   background: none;
   border: 0;
   color: var(--primary);
@@ -1052,6 +1091,7 @@ button:disabled {
 .bb {
   min-width: 3rem;
   min-height: 3rem;
+  width: auto !important;
   padding: 0 0.75rem 0 0.25rem;
   margin-left: -0.25rem;
   border: 0;
@@ -1345,7 +1385,7 @@ textarea.in {
 }
 
 .tg {
-  width: 3.75rem;
+  width: 3.75rem !important;
   height: 3rem;
   border-radius: 1.5rem;
   border: 2px solid var(--primary);
@@ -1392,6 +1432,7 @@ textarea.in {
 
 .hb {
   min-height: 3rem;
+  width: auto !important;
   padding: 0 1.75rem;
   border-radius: 0.875rem;
   border: 0;
@@ -1419,7 +1460,7 @@ textarea.in {
 }
 
 .ei {
-  width: 5.5rem;
+  width: 5.5rem !important;
   height: 5.5rem;
   border-radius: 50%;
   background: var(--surface-alt);
@@ -1521,6 +1562,7 @@ fieldset.grp {
 }
 
 .spin {
+  width: auto !important;
   animation: g 1s linear infinite;
   align-self: center;
 }
@@ -1703,12 +1745,16 @@ fieldset.grp {
     padding: 1.75rem 2.25rem 2.5rem;
   }
 
-  .scr.dk {
-    padding: 2.5rem calc(50% - 16rem);
+  /* Telas sem barra lateral centralizadas com largura confortável */
+  .scr:not(:has(.tb)) {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2rem 2.25rem 2.5rem;
   }
 
-  .scr:not(.dk):not(:has(.tb)) {
-    padding: 2rem calc(50% - 18rem);
+  .scr.dk {
+    max-width: 100%;
+    padding: 2.5rem calc(50% - 17rem);
   }
 
   .grid-cards {
